@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An admissible class with zero leading coefficient has nonzero middle coefficient and is included. Triples of zero discriminant are exempt. No point at infinity is added to the affine subset.",
+      "clause": "affine-domain-and-admissible-classes",
+      "conclusion": "Every admissible class is tested. Rescaling by a nonzero scalar rescales the discriminant by its square and the left side of the pair equation by the scalar, preserving the test and all solutions.",
+      "definitions": "The prime residue field of order seventeen represents the affine field, and its finsets encode each subset. A projective class consists of nonzero triples identified under simultaneous nonzero scaling.",
+      "dependencies": "This correspondence uses field arithmetic and nonzero scaling, together with finite sets to represent affine subsets. The statement itself uses only Mathlib.",
+      "hypotheses": "The only admissibility test is that the square of the middle coefficient minus the product of the other two is nonzero. In particular, the zero triple never meets the antecedent.",
+      "nonvacuity": "The triple with zero first and third coefficients and middle coefficient one has nonzero discriminant. Thus the universal condition includes a genuine additive constraint.",
+      "quantifiers": "The source ranges over every projective coefficient class with nonzero discriminant for a fixed affine subset. Lean ranges over all representatives using three universal finite-field binders and an implication.",
+      "scope_and_credit": "The general projective definition is from Nagy and Weiner, Section Six, Problem Six dot Four. ElonSG fixed field order seventeen and cap two in the linked preregistration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints and all subsets of size other than two are excluded by the distinctness test and the equality with the two-element finset. Empty and singleton carriers have zero counted pairs.",
+      "clause": "unordered-distinct-solution-pairs",
+      "conclusion": "The filter counts precisely unordered two-element solutions of the displayed affine equation, counting each such set once even when both orders satisfy the equation.",
+      "definitions": "The powerset is filtered to two-element finsets with an exhibiting pair of distinct endpoints. Both the pair equation and the two-element finset are invariant under swapping endpoints.",
+      "dependencies": "The encoding uses Mathlib finite-set insertion, powerset membership, filtering, and cardinality, with all arithmetic performed in the prime residue field.",
+      "hypotheses": "Both endpoints must lie in the given subset, they must be distinct, and the bilinear expression plus the sum term and constant must vanish in the same finite field.",
+      "nonvacuity": "With middle coefficient one and other coefficients zero, the distinct residues one and sixteen form a counted pair in any subset containing them.",
+      "quantifiers": "For each fixed subset and coefficient triple, each filtered element has two endpoints in the subset. Existential endpoint order does not change which subset is counted.",
+      "scope_and_credit": "The unordered pair and its equation are exactly those of Nagy and Weiner and of the preregistered affine specialization. The finite-set encoding is the portal formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two solutions are permitted. A degree-degenerate coefficient choice with first coefficient zero and middle coefficient nonzero remains admissible, while a zero discriminant imposes no bound.",
+      "clause": "uniform-pair-cap",
+      "conclusion": "A subset has the projective two-Sidon property exactly when each admissible class has at most two filtered solutions. A class with three distinct solutions violates goodness.",
+      "definitions": "The finite-set cardinality is the number of distinct unordered solutions for the given class. The bound is at most two, so zero, one, and two solutions qualify.",
+      "dependencies": "The predicate depends only on the pair filter and the simple cardinality bound. The target does not use a particular checker or its soundness theorem.",
+      "hypotheses": "Only the nonzero-discriminant classes impose the pair cap. The filter enforces distinct endpoints and the field equation before cardinality is taken.",
+      "nonvacuity": "The empty subset qualifies. As an illustration of a genuine restriction, the first six residues have three disjoint pairs summing to five and fail the corresponding admissible additive class.",
+      "quantifiers": "Goodness is tested for every admissible class independently. The count is computed anew for each coefficient triple, and no common existential choice of coefficients is allowed.",
+      "scope_and_credit": "The paper allows a general positive pair cap. The issue asks for cap two, and the fixed Trureturing theorem supplies the later proof for this specific field order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A smaller qualifying witness is insufficient for attainment. The frozen extremal question admits any qualifying six-element witness, and the proof uses the particular set predicted in the issue.",
+      "clause": "attainment-at-six",
+      "conclusion": "The existential conjunct gives the lower bound of six and requires it to be attained by a qualifying subset. The fixed upstream theorem instantiates the conjunct.",
+      "definitions": "Attainment means there exists a finite subset of the field of cardinality exactly six whose pair counts meet the cap for every admissible class.",
+      "dependencies": "The target uses the defined goodness predicate and cardinality. The proof candidate imports the fixed Trureturing declaration to supply the concrete witness.",
+      "hypotheses": "The witness is a subset of the affine field and must satisfy all of the projective pair restrictions. A bare six-element set does not discharge this obligation.",
+      "nonvacuity": "The fixed result explicitly records the cardinality and goodness of the set with residues zero, one, four, eight, eleven, and sixteen.",
+      "quantifiers": "An existentially quantified affine subset must meet the cardinality equality and the universal goodness predicate in the same witness.",
+      "scope_and_credit": "ElonSG preregistered six and a specific candidate. The cited Trureturing theorem establishes goodness for that same candidate and supplies the proof credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A qualifying seven-element set would violate the upper bound, and all larger sizes are covered by the same universal conclusion. The converse cardinality implication is outside the statement.",
+      "clause": "universal-upper-bound",
+      "conclusion": "All qualifying subsets have at most six elements. Along with attainment this gives an exact maximum of six in the direction stated by the preregistration.",
+      "definitions": "The upper bound refers to exactly the same projective two-Sidon goodness predicate used in the attainment conjunct, with the same domain and pair cap.",
+      "dependencies": "The target asserts the bound directly. The cited result supplies precisely the universally quantified bound, and the bridge transfers goodness via equality of solution-pair sets.",
+      "hypotheses": "The implication assumes goodness and makes no additional assumption about cardinality, containing prescribed residues, or the existence of a normalized representative.",
+      "nonvacuity": "The predicate holds for the empty subset and the specific attaining set in the fixed theorem, so the antecedent has witnesses. The bound has content for sets larger than six.",
+      "quantifiers": "For every finite subset of the affine field, goodness implies the cardinality bound. The universally quantified subset is independent of the attaining witness.",
+      "scope_and_credit": "The bound answers the order-seventeen preregistration using the fixed Trureturing theorem. The general problem of Nagy and Weiner and the distinct full-plane extremum retain their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a16feb9c00626f6da849a35ec1be7071531664c723df2f9b1b5f9ccfaecf6d80",
+  "repository": "lean4human/L4H-20261211-080556-CBC5-ProjectiveTwoSidonMaximumOrderSeventeen",
+  "reviewer_operation": "site-review-RfHlk4j0QuAplvFd556_cyMiJ8hQ7GsGWIEbBIrjCLk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the affine carrier, the admissible projective classes and equivalent representative quantification, the equation and counting of unordered distinct endpoints, and the cap of two. They also cover both parts of the target, attainment at six and a universal upper bound of six. The preregistration independently asks for that exact maximum. The named witness and seven-set certificate in the issue describe how to settle it, and the pinned proof uses the predicted witness.",
+  "source_digest": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c",
+  "target_id": "proposition"
+}
