@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080556-CBC5-ProjectiveTwoSidonMaximumOrderSeventeen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the maximum cardinality of a projective $2$-Sidon subset of $\\mathbb{F}_{17}$. Prove the preregistered prediction that the maximum is $6$ by giving a qualifying subset of size $6$ and proving that every qualifying subset has size at most $6$.",
+          "title": "Maximum size of a projective two-Sidon set over the field of order seventeen",
+          "value": "Computes the exact affine maximum at order seventeen, with both attainment and a universal upper bound under the projective condition on unordered pairs."
+        },
+        "zh": {
+          "statement": "求 $\\mathbb{F}_{17}$ 的射影 $2$-Sidon 子集的最大基数。证明预登记所预测的最大值为 $6$，即给出一个基数为 $6$ 的合格子集，并证明所有合格子集的基数都不超过 $6$。",
+          "title": "十七元域上射影二阶 Sidon 集的最大基数",
+          "value": "确定十七元域上仿射特例的精确最大基数，既证明上界可达，也证明满足射影无序解对条件的所有子集都服从该上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "ElonSG"
+        ],
+        "locator": "Trureturing preregistration, issue number forty-three thousand one hundred eleven, Exact instance and Prediction and acceptance.",
+        "path": "README.md",
+        "prior_credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general maximum-size problem. ElonSG posted the exact affine order-seventeen question in the linked Trureturing preregistration. The fixed Trureturing proof gives an attaining set and the universal upper bound.",
+        "revision": "daa2323ae581b45996c26878af2e6726c35ef2b5",
+        "sha256": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c"
+      },
+      "state": "preparing",
+      "target_digest": "1358f9d4ae2a807e4f4abc48163484b0df37f9952511f20479a05f5d19e7e18b"
+    }
+  }
 }
