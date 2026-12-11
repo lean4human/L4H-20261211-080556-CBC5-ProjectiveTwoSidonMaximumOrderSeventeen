@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The set $A$ is a subset of the affine line $\\mathbb{F}_{17}$. For each projective coefficient class $[a:b:c]\\in\\mathrm{PG}(2,17)$ with $b^2-ac\\ne0$, consider the equation",
+      "id": "affine-domain-and-admissible-classes",
+      "lean_fragment": "    let good (A : Finset (ZMod 17)) : Prop :=\n      ∀ a b c : ZMod 17, b ^ 2 - a * c ≠ 0 → (pairs A a b c).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$auv+b(u+v)+c=0.$$\n\nThe set $A$ is projective $2$-Sidon if, for every such class, the equation has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$. One can equivalently quantify over all triples with nonzero discriminant, because multiplication by a nonzero scalar preserves admissibility and the solution pairs.",
+      "id": "unordered-distinct-solution-pairs",
+      "lean_fragment": "    let pairs (A : Finset (ZMod 17)) (a b c : ZMod 17) : Finset (Finset (ZMod 17)) :=\n      A.powerset.filter fun t =>\n        ∃ u v : ZMod 17, u ∈ A ∧ v ∈ A ∧ u ≠ v ∧ t = {u, v} ∧\n          a * u * v + b * (u + v) + c = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $A$ is projective $2$-Sidon if, for every such class, the equation has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$.",
+      "id": "uniform-pair-cap",
+      "lean_fragment": "    let good (A : Finset (ZMod 17)) : Prop :=\n      ∀ a b c : ZMod 17, b ^ 2 - a * c ≠ 0 → (pairs A a b c).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the preregistered prediction that the maximum is $6$ by giving a qualifying subset of size $6$",
+      "id": "attainment-at-six",
+      "lean_fragment": "    (∃ A : Finset (ZMod 17), A.card = 6 ∧ good A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "proving that every qualifying subset has size at most $6$.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "      ∀ A : Finset (ZMod 17), good A → A.card ≤ 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-daa2323ae581b45996c26878af2e6726c35ef2b5",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the predicted exact maximum of six as two obligations. A qualifying subset of size six exists, and every qualifying subset has size at most six.",
+      "credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general problem. The public account ElonSG preregistered the exact order-seventeen question and its prediction. The fixed Trureturing declaration proves attainment and the universal upper bound.",
+      "motivation": "The order-seventeen instance asks how large a subset of the affine field can be when every admissible projective coefficient class yields at most two unordered solution pairs. This gives a sharp affine example of the general projective Sidon question.",
+      "statement": "Determine the maximum cardinality of a projective $2$-Sidon subset of $\\mathbb{F}_{17}$. Prove the preregistered prediction that the maximum is $6$ by giving a qualifying subset of size $6$ and proving that every qualifying subset has size at most $6$.",
+      "title": "Maximum size of a projective two-Sidon set over the field of order seventeen"
+    },
+    "zh": {
+      "contribution": "形式化目标通过两个义务刻画预测的最大值六。存在一个基数为六的合格子集，而且任何合格子集的基数都不超过六。",
+      "credit": "一般问题由 Zoltán Lóránt Nagy 和 Zsuzsa Weiner 提出。公开账号 ElonSG 预登记了十七元域的精确极值问题和预测。固定的 Trureturing 声明证明六元达例及全称上界。",
+      "motivation": "本题求十七元域仿射子集的最大基数，要求每个判别式非零的射影系数类至多给出两组由不同元素组成的无序解对。这是一般射影 Sidon 极值问题的一个精确定值特例。",
+      "statement": "求 $\\mathbb{F}_{17}$ 的射影 $2$-Sidon 子集的最大基数。证明预登记所预测的最大值为 $6$，即给出一个基数为 $6$ 的合格子集，并证明所有合格子集的基数都不超过 $6$。",
+      "title": "十七元域上射影二阶 Sidon 集的最大基数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080556-CBC5-ProjectiveTwoSidonMaximumOrderSeventeen",
+  "review_scope": {
+    "boundary_cases": "The affine subset excludes the point at infinity of the conic. Classes with a zero leading coefficient and nonzero discriminant are included, and diagonal pairs and zero-discriminant classes impose no counted solutions or constraint, respectively.",
+    "correspondence": {
+      "conclusion": "The proposition asserts existence at size six and a universal upper bound of six. This is the positive predicted answer to the exact extremal question.",
+      "correspondence": "Each admissible projective class has nonzero representatives. Simultaneous nonzero scaling preserves admissibility and the zero set of the pair equation, so the class and triple formulations count the same pairs.",
+      "definitions": "The target represents affine subsets by finite sets and unordered pairs by two-element finite sets. The discriminant and pair equation use the coefficient conventions in the paper and the issue.",
+      "hypotheses": "The pair cap applies only to coefficient triples with nonzero discriminant. Both endpoints must be distinct and contained in the chosen affine subset.",
+      "reviewer": "site-review-RfHlk4j0QuAplvFd556_cyMiJ8hQ7GsGWIEbBIrjCLk",
+      "scope": "The freeze treats the affine order-seventeen question with cap two. Its existential formulation states attainment, and the fixed upstream result gives the specific predicted witness.",
+      "source_statement": "The exact-instance section of the preregistration asks for the order-seventeen affine maximum with pair cap two. Its prediction and acceptance section specifies six as the proposed answer."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and stands on its own. The proof candidate separately imports the pinned Trureturing theorem and bridges the two unordered pair definitions.",
+    "domains": "All subset elements and coefficients lie in the field of order seventeen, represented by residue classes modulo seventeen. The allowed coefficient classes belong to its projective plane.",
+    "nonvacuity": "The empty subset is admissible and the fixed upstream witness is a qualifying six-element subset. There are admissible coefficient classes and nonqualifying subsets, so the condition is substantive.",
+    "preparer": "site-publication-daa2323ae581b45996c26878af2e6726c35ef2b5",
+    "reviewer": "site-review-RfHlk4j0QuAplvFd556_cyMiJ8hQ7GsGWIEbBIrjCLk",
+    "source_sha256": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c",
+    "target_digest": "1358f9d4ae2a807e4f4abc48163484b0df37f9952511f20479a05f5d19e7e18b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "ElonSG"
+    ],
+    "locator": "Trureturing preregistration, issue number forty-three thousand one hundred eleven, Exact instance and Prediction and acceptance.",
+    "path": "README.md",
+    "prior_credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general maximum-size problem. ElonSG posted the exact affine order-seventeen question in the linked Trureturing preregistration. The fixed Trureturing proof gives an attaining set and the universal upper bound.",
+    "revision": "daa2323ae581b45996c26878af2e6726c35ef2b5",
+    "sha256": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c"
+  },
+  "source_digest": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c",
+  "sources": {
+    "README.md": {
+      "sha256": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let pairs (A : Finset (ZMod 17)) (a b c : ZMod 17) : Finset (Finset (ZMod 17)) :=\n      A.powerset.filter fun t =>\n        ∃ u v : ZMod 17, u ∈ A ∧ v ∈ A ∧ u ≠ v ∧ t = {u, v} ∧\n          a * u * v + b * (u + v) + c = 0\n    let good (A : Finset (ZMod 17)) : Prop :=\n      ∀ a b c : ZMod 17, b ^ 2 - a * c ≠ 0 → (pairs A a b c).card ≤ 2\n    (∃ A : Finset (ZMod 17), A.card = 6 ∧ good A) ∧\n      ∀ A : Finset (ZMod 17), good A → A.card ≤ 6\n",
+    "state": "preparing",
+    "target_digest": "1358f9d4ae2a807e4f4abc48163484b0df37f9952511f20479a05f5d19e7e18b"
+  },
+  "target_id": "proposition"
+}

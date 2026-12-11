@@ -24,6 +24,30 @@
           "value": "确定十七元域上仿射特例的精确最大基数，既证明上界可达，也证明满足射影无序解对条件的所有子集都服从该上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The affine subset excludes the point at infinity of the conic. Classes with a zero leading coefficient and nonzero discriminant are included, and diagonal pairs and zero-discriminant classes impose no counted solutions or constraint, respectively.",
+        "correspondence": {
+          "conclusion": "The proposition asserts existence at size six and a universal upper bound of six. This is the positive predicted answer to the exact extremal question.",
+          "correspondence": "Each admissible projective class has nonzero representatives. Simultaneous nonzero scaling preserves admissibility and the zero set of the pair equation, so the class and triple formulations count the same pairs.",
+          "definitions": "The target represents affine subsets by finite sets and unordered pairs by two-element finite sets. The discriminant and pair equation use the coefficient conventions in the paper and the issue.",
+          "hypotheses": "The pair cap applies only to coefficient triples with nonzero discriminant. Both endpoints must be distinct and contained in the chosen affine subset.",
+          "reviewer": "site-review-RfHlk4j0QuAplvFd556_cyMiJ8hQ7GsGWIEbBIrjCLk",
+          "scope": "The freeze treats the affine order-seventeen question with cap two. Its existential formulation states attainment, and the fixed upstream result gives the specific predicted witness.",
+          "source_statement": "The exact-instance section of the preregistration asks for the order-seventeen affine maximum with pair cap two. Its prediction and acceptance section specifies six as the proposed answer."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and stands on its own. The proof candidate separately imports the pinned Trureturing theorem and bridges the two unordered pair definitions.",
+        "domains": "All subset elements and coefficients lie in the field of order seventeen, represented by residue classes modulo seventeen. The allowed coefficient classes belong to its projective plane.",
+        "evidence": {
+          "audit_sha256": "e873379356618ef3c0dd69de8e6e0d28e28238f35a9048e305fb4c4044d5a48b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a16feb9c00626f6da849a35ec1be7071531664c723df2f9b1b5f9ccfaecf6d80"
+        },
+        "nonvacuity": "The empty subset is admissible and the fixed upstream witness is a qualifying six-element subset. There are admissible coefficient classes and nonqualifying subsets, so the condition is substantive.",
+        "preparer": "site-publication-daa2323ae581b45996c26878af2e6726c35ef2b5",
+        "reviewer": "site-review-RfHlk4j0QuAplvFd556_cyMiJ8hQ7GsGWIEbBIrjCLk",
+        "source_sha256": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c",
+        "target_digest": "1358f9d4ae2a807e4f4abc48163484b0df37f9952511f20479a05f5d19e7e18b"
+      },
       "source": {
         "authors": [
           "ElonSG"
@@ -34,7 +58,7 @@
         "revision": "daa2323ae581b45996c26878af2e6726c35ef2b5",
         "sha256": "4115ad4b42cb1f1b08824a58116f9538790525b6e2c00dc676285e622a45704c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1358f9d4ae2a807e4f4abc48163484b0df37f9952511f20479a05f5d19e7e18b"
     }
   }
