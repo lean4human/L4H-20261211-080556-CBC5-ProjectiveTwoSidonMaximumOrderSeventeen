@@ -2,8 +2,10 @@
 import Target
 import D5.S3.Arith.FiniteFields.ProjectiveSidon17
 
+open D5.S3.Arith.FiniteFields.ProjectiveSidon (equation solutionPairs mem_solutionPairs) in
 theorem wishpool_solution : wishpool_target_prop := by
   classical
+  letI : Fact (Nat.Prime 17) := ⟨by decide⟩
   let pairs (A : Finset (ZMod 17)) (a b c : ZMod 17) : Finset (Finset (ZMod 17)) :=
     A.powerset.filter fun t =>
       ∃ u v : ZMod 17, u ∈ A ∧ v ∈ A ∧ u ≠ v ∧ t = {u, v} ∧
@@ -11,20 +13,20 @@ theorem wishpool_solution : wishpool_target_prop := by
   let good (A : Finset (ZMod 17)) : Prop :=
     ∀ a b c : ZMod 17, b ^ 2 - a * c ≠ 0 → (pairs A a b c).card ≤ 2
   have samePairs (A : Finset (ZMod 17)) (a b c : ZMod 17) :
-      pairs A a b c = ProjectiveSidon.solutionPairs A a b c := by
+      pairs A a b c = solutionPairs A a b c := by
     have equation_eq (u v : ZMod 17) :
-        ProjectiveSidon.equation a b c u v = a * u * v + b * (u + v) + c := by
-      unfold ProjectiveSidon.equation <;> ring
+        equation a b c u v = a * u * v + b * (u + v) + c := by
+      unfold equation <;> ring
     apply Finset.ext
     intro t
     simp only [pairs, Finset.mem_filter, Finset.mem_powerset]
     constructor
     · rintro ⟨_, u, v, hu, hv, huv, ht, hz⟩
-      refine ProjectiveSidon.mem_solutionPairs.mpr
+      refine mem_solutionPairs.mpr
         ⟨u, v, hu, hv, huv, ?_, (equation_eq u v).trans hz⟩
       first | exact ht | exact ht.symm
     · intro ht'
-      obtain ⟨u, v, hu, hv, huv, ht, hz⟩ := ProjectiveSidon.mem_solutionPairs.mp ht'
+      obtain ⟨u, v, hu, hv, huv, ht, hz⟩ := mem_solutionPairs.mp ht'
       have hpair : t = {u, v} := by
         first | exact ht | exact ht.symm
       refine ⟨?_, u, v, hu, hv, huv, hpair, (equation_eq u v).symm.trans hz⟩
@@ -38,7 +40,7 @@ theorem wishpool_solution : wishpool_target_prop := by
       good A ↔ D5.S3.Arith.FiniteFields.ProjectiveSidon17.IsProjectiveTwoSidon A := by
     change (∀ a b c : ZMod 17, b ^ 2 - a * c ≠ 0 → (pairs A a b c).card ≤ 2) ↔
       (∀ a b c : ZMod 17, b ^ 2 - a * c ≠ 0 →
-        (ProjectiveSidon.solutionPairs A a b c).card ≤ 2)
+        (solutionPairs A a b c).card ≤ 2)
     simp only [samePairs]
   obtain ⟨witness_card, witness_good, upper⟩ :=
     D5.S3.Arith.FiniteFields.ProjectiveSidon17.result
